@@ -609,6 +609,64 @@ p, li, label, [data-testid="stMarkdownContainer"] {
 .upload-equalizer i:nth-child(4) { animation-delay: -0.82s; height: 18px; }
 .upload-equalizer i:nth-child(5) { animation-delay: -0.48s; height: 26px; }
 
+.audio-visualizer {
+    margin: 0.9rem 0 0.25rem;
+    padding: 0.8rem 1rem 0.65rem;
+    border: 1px solid rgba(255, 141, 141, 0.16);
+    border-radius: 14px;
+    background: linear-gradient(110deg, rgba(255, 59, 59, 0.075), rgba(255, 255, 255, 0.025));
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.audio-visualizer-label {
+    margin-bottom: 0.55rem;
+    color: #d8aaa5;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.audio-waveform {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    overflow: hidden;
+}
+
+.audio-waveform i {
+    flex: 1 1 3px;
+    max-width: 5px;
+    height: var(--bar-height);
+    min-height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(to top, #e3293b 0%, #ff625f 56%, #ffc1a8 100%);
+    box-shadow: 0 0 9px rgba(255, 65, 75, 0.22);
+    transform-origin: center;
+    animation: waveform-dance 0.85s ease-in-out var(--bar-delay) infinite alternate;
+}
+
+@keyframes waveform-dance {
+    from { transform: scaleY(0.28); opacity: 0.62; }
+    to { transform: scaleY(1); opacity: 1; }
+}
+
+div[data-testid="stAudio"] {
+    margin-top: 0.35rem;
+    border: 1px solid rgba(255, 144, 144, 0.16);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .audio-waveform i,
+    .upload-equalizer i {
+        animation: none;
+        transform: none;
+    }
+}
+
 @keyframes equalizer {
     from { transform: scaleY(0.38); opacity: 0.55; }
     to { transform: scaleY(1); opacity: 1; }
@@ -1005,6 +1063,17 @@ else:
                 st.markdown("""
                 <div style="margin:.55rem 0 1rem;color:#ffaaa8;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase">
                     ● Audio loaded / ready for analysis
+                </div>
+                """, unsafe_allow_html=True)
+                bar_heights = (12, 21, 31, 18, 38, 25, 14, 33, 22, 42, 27, 16, 35, 24, 40, 19, 30, 13, 36, 23, 43, 17, 29, 38, 20, 32, 14, 41, 25, 34, 18, 28, 39, 15, 31, 22, 42, 17, 35, 24)
+                bars = "".join(
+                    f'<i style="--bar-height:{height}px;--bar-delay:{-(index % 9) * 0.11:.2f}s"></i>'
+                    for index, height in enumerate(bar_heights)
+                )
+                st.markdown(f"""
+                <div class="audio-visualizer" role="img" aria-label="Animated waveform visualizer for uploaded audio">
+                  <div class="audio-visualizer-label">Audio waveform</div>
+                  <div class="audio-waveform" aria-hidden="true">{bars}</div>
                 </div>
                 """, unsafe_allow_html=True)
                 st.audio(test_mp3)
