@@ -809,6 +809,16 @@ section[data-testid="stSidebar"],
     .stFormSubmitButton > button {
         min-height: 52px;
     }
+    [data-testid="stHorizontalBlock"]:has(.st-key-analyze_sound) {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem !important;
+    }
+    [data-testid="stHorizontalBlock"]:has(.st-key-analyze_sound) > [data-testid="column"] {
+        width: auto !important;
+        min-width: 0 !important;
+        flex: 1 1 0% !important;
+    }
     div[data-testid="stFileUploader"] {
         width: 100%;
     }
@@ -1109,6 +1119,23 @@ p, li, label, [data-testid="stMarkdownContainer"] {
     font-family: "IBM Plex Mono", monospace;
 }
 
+.analysis-intro {
+    margin-bottom: 1.8rem;
+    text-align: center;
+}
+
+.analysis-intro .eyebrow {
+    margin-bottom: 0.45rem;
+}
+
+.analysis-intro h1 {
+    margin-bottom: 0.7rem !important;
+}
+
+.analysis-intro p {
+    margin: 0 auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .hero::before,
     .hero::after,
@@ -1296,9 +1323,11 @@ else:
         <p>Reveal one of 10 supported genres.</p>
       </div>
     </div>
-    <div class="eyebrow">Sonic intelligence / live analysis</div>
-    <h1 style="font-size:3.2rem;margin-bottom:1.4rem">Read the sound.</h1>
-    <div style="margin:-0.7rem 0 1.6rem;color:#bda39f;font-size:.95rem">Upload an audio file and reveal the genre hidden in its rhythm, texture, and tone.</div>
+    <div class="analysis-intro">
+      <div class="eyebrow">Sonic intelligence / live analysis</div>
+      <h1 style="font-size:3.2rem">Read the sound.</h1>
+      <p>Upload an audio file and reveal the genre hidden in its rhythm, texture, and tone.</p>
+    </div>
     """, unsafe_allow_html=True)
 
     left, right = st.columns([1.15, 0.85], gap="medium")
@@ -1342,11 +1371,13 @@ else:
                 """, unsafe_allow_html=True)
                 st.audio(test_mp3)
 
-        predict_clicked = st.button("Analyze sound")
         st.markdown('</div>', unsafe_allow_html=True)
 
     with right:
         st.markdown('<div class="prediction-card"><h3>02 / Genre result</h3>', unsafe_allow_html=True)
+        button_left, button_center, button_right = st.columns([1, 1.3, 1], gap="small")
+        with button_center:
+            predict_clicked = st.button("Analyze sound", key="analyze_sound")
         result_label = None
         if predict_clicked:
             if not filepath:
