@@ -443,11 +443,20 @@ def load_and_preprocess_data(file_path, target_shape=(150, 150)):
     overlap_duration = 2  # seconds
     chunk_samples = int(chunk_duration * sample_rate)
     overlap_samples = int(overlap_duration * sample_rate)
+
+    if len(audio_data) == 0:
+        raise ValueError("The uploaded audio file contains no readable audio samples.")
+
+    if len(audio_data) < chunk_samples:
+        audio_data = np.pad(audio_data, (0, chunk_samples - len(audio_data)))
+
     num_chunks = int(np.ceil((len(audio_data) - chunk_samples) / (chunk_samples - overlap_samples))) + 1
     for i in range(num_chunks):
         start = i * (chunk_samples - overlap_samples)
         end = start + chunk_samples
         chunk = audio_data[start:end]
+        if len(chunk) < chunk_samples:
+            chunk = np.pad(chunk, (0, chunk_samples - len(chunk)))
         mel_spectrogram = librosa.feature.melspectrogram(y=chunk, sr=sample_rate)
         # Convert to log scale (dB) and normalize
         mel_spectrogram = librosa.power_to_db(mel_spectrogram, ref=np.max)
@@ -606,14 +615,22 @@ elif(app_mode=="Prediction"):
     left, right = st.columns([1.15, 0.85], gap="medium")
     with left:
         st.markdown('<div class="prediction-card"><h3>Audio input</h3>', unsafe_allow_html=True)
-        test_mp3 = st.file_uploader("Upload an audio file")
+        test_mp3 = st.file_uploader(
+            "Upload an audio file",
+            type=["mp3", "wav", "flac", "ogg", "m4a"],
+            help="Supported formats: MP3, WAV, FLAC, OGG, and M4A"
+        )
         filepath = None
         model = load_model()
         if test_mp3 is not None:
-            with tempfile.NamedTemporaryFile(delete=False, suffix=".mp3") as tmp_file:
-                tmp_file.write(test_mp3.read())
-                filepath = tmp_file.name
-            st.audio(test_mp3)
+            file_extension = os.path.splitext(test_mp3.name)[1].lower()
+            if file_extension not in {".mp3", ".wav", ".flac", ".ogg", ".m4a"}:
+                st.error("Unsupported audio format. Please upload MP3, WAV, FLAC, OGG, or M4A.")
+            else:
+                with tempfile.NamedTemporaryFile(delete=False, suffix=file_extension) as tmp_file:
+                    tmp_file.write(test_mp3.read())
+                    filepath = tmp_file.name
+                st.audio(test_mp3)
 
         predict_clicked = st.button("Analyze genre")
         st.markdown('</div>', unsafe_allow_html=True)
@@ -626,12 +643,18 @@ elif(app_mode=="Prediction"):
                 st.error("Please upload an audio file first.")
             else:
                 with st.spinner("Analyzing audio patterns..."):
-                    X_test = load_and_preprocess_data(filepath)
-                    result_index = model_prediction(X_test, model=model)
-                    if result_index is not None:
-                        label = ['blues', 'classical','country','disco','hiphop','jazz','metal','pop','reggae','rock']
-                        result_label = label[result_index]
-                        st.balloons()
+                    try:
+                        X_test = load_and_preprocess_data(filepath)
+                        result_index = model_prediction(X_test, model=model)
+                        if result_index is not None:
+                            label = ['blues', 'classical','country','disco','hiphop','jazz','metal','pop','reggae','rock']
+                            result_label = label[result_index]
+                            st.balloons()
+                    except Exception as e:
+                        st.error(f"Could not process this audio file: {e}")
+                    finally:
+                        if filepath and os.path.exists(filepath):
+                            os.remove(filepath)
 
         if result_label:
             st.markdown(f"""
