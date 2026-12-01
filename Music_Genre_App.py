@@ -10,12 +10,12 @@ st.set_page_config(
     page_title="SonicMuse | Genre Classification",
     page_icon="🎵",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
     --ink: #f7f7fb;
@@ -85,32 +85,6 @@ html, body, [class*="css"] {
 
 [data-testid="stToolbar"] {
     right: 1rem;
-}
-
-section[data-testid="stSidebar"] {
-    background:
-        radial-gradient(circle at 20% 12%, rgba(139, 92, 246, 0.10), transparent 13rem),
-        rgba(10, 9, 25, 0.94);
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(18px);
-}
-
-section[data-testid="stSidebar"] > div {
-    padding-top: 2rem;
-}
-
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
-    color: var(--ink);
-}
-
-section[data-testid="stSidebar"] .stSelectbox label {
-    color: var(--muted) !important;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-weight: 700;
 }
 
 .block-container {
@@ -418,29 +392,6 @@ div[data-testid="stAudio"] {
     background-size: auto, 42px 42px, 42px 42px;
 }
 
-section[data-testid="stSidebar"] {
-    background:
-        linear-gradient(180deg, rgba(255, 59, 59, 0.055), transparent 20rem),
-        rgba(18, 6, 8, 0.82);
-    border-right: 1px solid rgba(255, 126, 126, 0.16);
-    box-shadow: 18px 0 48px rgba(0, 0, 0, 0.12);
-}
-
-section[data-testid="stSidebar"]::after {
-    content: "";
-    position: absolute;
-    left: 1.2rem;
-    right: 1.2rem;
-    bottom: 1.2rem;
-    height: 70px;
-    border: 1px solid rgba(255, 99, 99, 0.10);
-    border-radius: 14px;
-    background:
-        repeating-linear-gradient(90deg, rgba(255, 99, 99, 0.10) 0 3px, transparent 3px 8px);
-    mask-image: linear-gradient(to top, black, transparent);
-    pointer-events: none;
-}
-
 p, li, label, [data-testid="stMarkdownContainer"] {
     color: #dec8c5;
 }
@@ -659,14 +610,6 @@ div[data-testid="stAudio"] {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .audio-waveform i,
-    .upload-equalizer i {
-        animation: none;
-        transform: none;
-    }
-}
-
 @keyframes equalizer {
     from { transform: scaleY(0.38); opacity: 0.55; }
     to { transform: scaleY(1); opacity: 1; }
@@ -679,36 +622,76 @@ div[data-testid="stAudio"] {
     display: grid;
     place-items: center;
     background:
-        radial-gradient(circle at 50% 50%, rgba(255, 59, 59, 0.28), transparent 22rem),
+        radial-gradient(circle at 50% 46%, rgba(255, 59, 59, 0.28), transparent 22rem),
         #100607;
     pointer-events: none;
     animation: intro-reveal 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
 }
 
-.site-intro-mark {
-    width: 82px;
-    height: 82px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(255, 185, 185, 0.38);
-    border-radius: 50%;
-    color: #fff5f3;
-    font-family: "Manrope", sans-serif;
-    font-size: 2rem;
-    box-shadow:
-        0 0 0 14px rgba(255, 59, 59, 0.06),
-        0 0 55px rgba(255, 59, 59, 0.32);
+.site-intro-content {
+    text-align: center;
     animation: intro-mark 1.05s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
-.site-intro-mark::after {
-    content: "";
-    position: absolute;
-    width: 114px;
-    height: 114px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 120, 120, 0.22);
-    animation: intro-ring 1.1s ease-out both;
+.site-intro-brand {
+    color: #fff5f3;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2.4rem, 8vw, 5rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-shadow: 0 0 44px rgba(255, 59, 59, 0.4);
+}
+
+.site-intro-subtitle {
+    margin-top: 0.7rem;
+    color: #ffaaa8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.site-intro-equalizer {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 1.6rem;
+}
+
+.site-intro-equalizer i {
+    width: 4px;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(to top, #ff3b3b, #ffb09f);
+    animation: equalizer 0.8s ease-in-out infinite alternate;
+}
+
+.site-intro-equalizer i:nth-child(2) { animation-delay: -0.55s; height: 22px; }
+.site-intro-equalizer i:nth-child(3) { animation-delay: -0.3s; height: 30px; }
+.site-intro-equalizer i:nth-child(4) { animation-delay: -0.7s; height: 18px; }
+.site-intro-equalizer i:nth-child(5) { animation-delay: -0.4s; height: 26px; }
+
+[data-testid="stRadio"] > div {
+    gap: 0.5rem;
+}
+
+[data-testid="stRadio"] label {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(255, 154, 154, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+[data-testid="stRadio"] label p {
+    color: #dec8c5;
+    font-weight: 700;
+}
+
+section[data-testid="stSidebar"],
+[data-testid="collapsedControl"] {
+    display: none !important;
 }
 
 @keyframes intro-mark {
@@ -832,12 +815,6 @@ div[data-testid="stAudio"] {
     div[data-testid="stAudio"] {
         width: 100%;
     }
-    section[data-testid="stSidebar"] {
-        max-width: 82vw;
-    }
-    section[data-testid="stSidebar"] > div {
-        padding: 1.25rem 1rem;
-    }
 }
 
 @media (max-width: 420px) {
@@ -856,6 +833,289 @@ div[data-testid="stAudio"] {
     .info-card,
     .prediction-card {
         padding: 1.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .audio-waveform i,
+    .upload-equalizer i,
+    .site-intro-content,
+    .site-intro-equalizer i {
+        animation: none;
+        transform: none;
+    }
+
+    .site-intro {
+        animation-duration: 0.01s;
+    }
+}
+
+:root {
+    --ink: #f8f4ff;
+    --muted: #aaa1c7;
+    --violet: #9c68ff;
+    --pink: #ff4fd8;
+    --panel: rgba(22, 16, 48, 0.88);
+}
+
+html, body, [class*="css"] {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+::selection {
+    background: rgba(255, 79, 216, 0.45);
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0719;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #fc4bd8, #47e9ff);
+    border-color: #0a0719;
+}
+
+.stApp {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(111, 44, 187, 0.38), transparent 38rem),
+        radial-gradient(circle at 12% 72%, rgba(30, 210, 255, 0.12), transparent 24rem),
+        radial-gradient(circle at 90% 60%, rgba(255, 57, 199, 0.14), transparent 26rem),
+        linear-gradient(180deg, #100923 0%, #090719 70%, #070612 100%);
+}
+
+.stApp::before {
+    z-index: 0;
+    opacity: 0.22;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 4px),
+        linear-gradient(rgba(71, 233, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(71, 233, 255, 0.07) 1px, transparent 1px);
+    background-size: auto, 52px 52px, 52px 52px;
+}
+
+.stApp::after {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    left: -20%;
+    right: -20%;
+    bottom: -19rem;
+    height: 42rem;
+    pointer-events: none;
+    opacity: 0.32;
+    transform: perspective(360px) rotateX(62deg);
+    transform-origin: top center;
+    background-image:
+        linear-gradient(rgba(71, 233, 255, 0.38) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(71, 233, 255, 0.38) 1px, transparent 1px);
+    background-size: 58px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.block-container {
+    z-index: 1;
+}
+
+h1, h2, h3 {
+    font-family: "Space Grotesk", sans-serif !important;
+}
+
+h1 {
+    text-shadow: 0 0 28px rgba(255, 79, 216, 0.16);
+}
+
+p, li, label, [data-testid="stMarkdownContainer"] {
+    color: #d3cae8;
+}
+
+.eyebrow,
+.audio-visualizer-label {
+    color: #6bedff !important;
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: 0.13em;
+}
+
+[data-testid="stRadio"] > div {
+    gap: 0.65rem;
+}
+
+[data-testid="stRadio"] label {
+    border: 1px solid rgba(98, 231, 255, 0.28);
+    border-radius: 4px;
+    background: rgba(17, 13, 39, 0.78);
+    box-shadow: 3px 3px 0 rgba(255, 79, 216, 0.14);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+[data-testid="stRadio"] label:hover {
+    border-color: rgba(98, 231, 255, 0.72);
+    transform: translateY(-2px);
+}
+
+[data-testid="stRadio"] label:has(input:checked) {
+    border-color: #ff4fd8;
+    background: rgba(255, 79, 216, 0.12);
+    box-shadow: 3px 3px 0 rgba(98, 231, 255, 0.38), 0 0 18px rgba(255, 79, 216, 0.16);
+}
+
+[data-testid="stRadio"] label p {
+    color: #e8defc;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+.hero {
+    border: 1px solid rgba(98, 231, 255, 0.35);
+    border-radius: 8px;
+    background:
+        linear-gradient(90deg, rgba(15, 9, 37, 0.98) 8%, rgba(20, 10, 48, 0.82) 62%, rgba(34, 11, 55, 0.32)),
+        repeating-linear-gradient(0deg, transparent 0 17px, rgba(255, 79, 216, 0.07) 18px 19px),
+        radial-gradient(ellipse at 78% 52%, rgba(255, 79, 216, 0.26), transparent 40%);
+    box-shadow:
+        0 0 0 4px rgba(98, 231, 255, 0.035),
+        0 24px 70px rgba(0, 0, 0, 0.38),
+        inset 0 0 48px rgba(125, 61, 255, 0.10);
+}
+
+.hero::before {
+    background: radial-gradient(circle, rgba(255, 79, 216, 0.38), rgba(98, 231, 255, 0.10) 44%, transparent 72%);
+}
+
+.hero::after {
+    border-color: rgba(255, 79, 216, 0.38);
+    box-shadow:
+        0 0 0 38px rgba(255, 79, 216, 0.06),
+        0 0 0 76px rgba(98, 231, 255, 0.04),
+        inset 0 0 44px rgba(255, 79, 216, 0.12);
+}
+
+.feature-card, .info-card, .prediction-card {
+    border: 1px solid rgba(98, 231, 255, 0.2);
+    border-radius: 8px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.045), transparent 65%),
+        rgba(19, 13, 43, 0.88);
+    box-shadow: 5px 5px 0 rgba(255, 79, 216, 0.09), inset 0 0 30px rgba(109, 55, 190, 0.06);
+    backdrop-filter: blur(12px);
+}
+
+.feature-card:hover, .info-card:hover, .prediction-card:hover {
+    border-color: rgba(255, 79, 216, 0.55);
+    background:
+        linear-gradient(145deg, rgba(255, 79, 216, 0.08), transparent 70%),
+        rgba(27, 16, 56, 0.95);
+    box-shadow: 5px 5px 0 rgba(98, 231, 255, 0.18), 0 0 28px rgba(255, 79, 216, 0.10);
+}
+
+.feature-icon {
+    border: 1px solid rgba(98, 231, 255, 0.32);
+    border-radius: 4px;
+    background: rgba(98, 231, 255, 0.10);
+    color: #6bedff;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.stButton > button,
+.stFormSubmitButton > button {
+    border: 1px solid rgba(98, 231, 255, 0.7) !important;
+    border-radius: 4px;
+    background: linear-gradient(105deg, #7a2aff, #d52cbf 58%, #fb4f9b);
+    box-shadow:
+        4px 4px 0 rgba(49, 224, 255, 0.4),
+        0 0 24px rgba(213, 44, 191, 0.25),
+        inset 0 1px rgba(255, 255, 255, 0.24);
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: 0.1em;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    border-color: #fff !important;
+    box-shadow:
+        4px 4px 0 rgba(49, 224, 255, 0.6),
+        0 0 32px rgba(213, 44, 191, 0.42);
+}
+
+.stFileUploader section {
+    border: 1px dashed rgba(98, 231, 255, 0.58) !important;
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(135deg, rgba(98, 231, 255, 0.035) 0 8px, transparent 8px 16px),
+        rgba(14, 10, 34, 0.82) !important;
+}
+
+.stFileUploader section:hover {
+    border-color: #ff4fd8 !important;
+    background: rgba(255, 79, 216, 0.08) !important;
+}
+
+.stSelectbox > div > div,
+.stTextInput > div > div,
+.stFileUploader > div {
+    border-color: rgba(98, 231, 255, 0.25) !important;
+    border-radius: 6px !important;
+    background: rgba(14, 10, 34, 0.88) !important;
+}
+
+.genre-result {
+    border: 1px solid rgba(255, 79, 216, 0.56);
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(0deg, transparent 0 13px, rgba(98, 231, 255, 0.035) 14px 15px),
+        linear-gradient(135deg, rgba(125, 61, 255, 0.18), rgba(255, 79, 216, 0.10)),
+        rgba(15, 9, 37, 0.86);
+    box-shadow: inset 0 0 32px rgba(255, 79, 216, 0.08), 0 0 24px rgba(98, 231, 255, 0.08);
+}
+
+.genre-result strong {
+    color: #ff79e5;
+    font-family: "Space Grotesk", sans-serif;
+    text-shadow: 0 0 24px rgba(255, 79, 216, 0.38);
+}
+
+.genre-description {
+    color: #c9c0df;
+}
+
+.audio-visualizer {
+    border-color: rgba(98, 231, 255, 0.28);
+    border-radius: 6px;
+    background: linear-gradient(110deg, rgba(98, 231, 255, 0.07), rgba(255, 79, 216, 0.07));
+}
+
+.audio-waveform i,
+.upload-equalizer i,
+.site-intro-equalizer i {
+    background: linear-gradient(to top, #8b3dff, #ff4fd8 60%, #6bedff);
+    box-shadow: 0 0 9px rgba(98, 231, 255, 0.32);
+}
+
+.site-intro {
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+        radial-gradient(circle at 50% 46%, rgba(255, 79, 216, 0.26), transparent 22rem),
+        #090719;
+}
+
+.site-intro-brand {
+    color: #f8f4ff;
+    font-family: "Space Grotesk", sans-serif;
+    text-shadow: 0 0 18px rgba(98, 231, 255, 0.48), 0 0 48px rgba(255, 79, 216, 0.42);
+}
+
+.site-intro-subtitle {
+    color: #6bedff;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero::after,
+    .feature-card, .info-card, .prediction-card,
+    [data-testid="stRadio"] label {
+        animation: none;
+        transition: none;
     }
 }
 </style>
@@ -935,22 +1195,26 @@ def model_prediction(X_test, model=None):
 
 
 
-#sidebar
-st.sidebar.markdown("""
-<div style="margin-bottom:1.5rem">
-  <div style="font-family:'Manrope',sans-serif;font-size:1.25rem;font-weight:800;color:#f7f7fb">
-    <span style="color:#ff6464">●</span> SonicMuse
-  </div>
-  <div style="color:#bda39f;font-size:.78rem;margin-top:.2rem">AI Music Intelligence</div>
-</div>
-""", unsafe_allow_html=True)
-app_mode = st.sidebar.selectbox("Select Page", ["Sonic Studio", "About Project"])
+app_mode = st.radio(
+    "Select page",
+    ["Sonic Studio", "About Project"],
+    horizontal=True,
+    label_visibility="collapsed"
+)
 
-st.markdown("""
-<div class="site-intro" aria-hidden="true">
-  <div class="site-intro-mark">S</div>
-</div>
-""", unsafe_allow_html=True)
+if "splash_screen_shown" not in st.session_state:
+    st.session_state.splash_screen_shown = True
+    st.markdown("""
+    <div class="site-intro" role="status" aria-label="SonicMuse, AI music genre classification project">
+      <div class="site-intro-content">
+        <div class="site-intro-brand">SONICMUSE</div>
+        <div class="site-intro-subtitle">AI Project · Music Genre Classification</div>
+        <div class="site-intro-equalizer" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 if app_mode == "About Project":
     st.markdown("""
