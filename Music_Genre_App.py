@@ -539,26 +539,27 @@ p, li, label, [data-testid="stMarkdownContainer"] {
 }
 
 .upload-equalizer {
-    height: 34px;
+    width: 100%;
+    height: 48px;
     display: flex;
-    align-items: flex-end;
-    gap: 5px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
     margin: 0 0 0.85rem;
+    overflow: hidden;
 }
 
 .upload-equalizer i {
     display: block;
-    width: 4px;
-    height: 12px;
-    border-radius: 4px;
+    flex: 1 1 4px;
+    max-width: 8px;
+    height: var(--bar-height);
+    min-height: 7px;
+    border-radius: 99px;
     background: linear-gradient(to top, #ff4c4c, #ffb09f);
-    animation: equalizer 1.05s ease-in-out infinite alternate;
+    transform-origin: center;
+    animation: equalizer 0.72s ease-in-out var(--bar-delay) infinite alternate;
 }
-
-.upload-equalizer i:nth-child(2) { animation-delay: -0.7s; height: 22px; }
-.upload-equalizer i:nth-child(3) { animation-delay: -0.35s; height: 28px; }
-.upload-equalizer i:nth-child(4) { animation-delay: -0.82s; height: 18px; }
-.upload-equalizer i:nth-child(5) { animation-delay: -0.48s; height: 26px; }
 
 .audio-visualizer {
     margin: 0.9rem 0 0.25rem;
@@ -891,6 +892,8 @@ html, body, [class*="css"] {
         radial-gradient(circle at 12% 72%, rgba(30, 210, 255, 0.12), transparent 24rem),
         radial-gradient(circle at 90% 60%, rgba(255, 57, 199, 0.14), transparent 26rem),
         linear-gradient(180deg, #100923 0%, #090719 70%, #070612 100%);
+    background-size: 130% 130%, 120% 120%, 120% 120%, 100% 100%;
+    animation: neon-ambient-shift 14s ease-in-out infinite alternate;
 }
 
 .stApp::before {
@@ -901,6 +904,7 @@ html, body, [class*="css"] {
         linear-gradient(rgba(71, 233, 255, 0.07) 1px, transparent 1px),
         linear-gradient(90deg, rgba(71, 233, 255, 0.07) 1px, transparent 1px);
     background-size: auto, 52px 52px, 52px 52px;
+    animation: retro-scan-drift 10s linear infinite;
 }
 
 .stApp::after {
@@ -920,6 +924,20 @@ html, body, [class*="css"] {
         linear-gradient(90deg, rgba(71, 233, 255, 0.38) 1px, transparent 1px);
     background-size: 58px 42px;
     mask-image: linear-gradient(to bottom, black, transparent 82%);
+    animation: retro-floor-drift 7s linear infinite;
+}
+
+@keyframes neon-ambient-shift {
+    from { background-position: 50% 0%, 0% 70%, 100% 60%, 0 0; }
+    to { background-position: 44% 15%, 12% 58%, 88% 72%, 0 0; }
+}
+
+@keyframes retro-scan-drift {
+    to { background-position: 0 4px, 0 52px, 52px 0; }
+}
+
+@keyframes retro-floor-drift {
+    to { background-position: 0 42px, 58px 0; }
 }
 
 .block-container {
@@ -1137,6 +1155,12 @@ p, li, label, [data-testid="stMarkdownContainer"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .stApp,
+    .stApp::before,
+    .stApp::after {
+        animation: none;
+    }
+
     .hero::before,
     .hero::after,
     .feature-card, .info-card, .prediction-card,
@@ -1333,11 +1357,19 @@ else:
     left, right = st.columns([1.15, 0.85], gap="medium")
     with left:
         st.markdown('<div class="prediction-card"><h3>01 / Select audio</h3>', unsafe_allow_html=True)
-        st.markdown("""
-        <div class="upload-equalizer" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i>
-        </div>
-        """, unsafe_allow_html=True)
+        upload_bar_heights = (
+            12, 20, 28, 17, 35, 24, 14, 31, 19, 40, 26, 16, 33, 22, 38, 18,
+            29, 13, 36, 21, 41, 15, 27, 34, 20, 31, 14, 39, 23, 33, 17, 28,
+            37, 13, 30, 21, 40, 16, 32, 24
+        )
+        upload_bars = "".join(
+            f'<i style="--bar-height:{height}px;--bar-delay:{-(index % 9) * 0.09:.2f}s"></i>'
+            for index, height in enumerate(upload_bar_heights)
+        )
+        st.markdown(
+            f'<div class="upload-equalizer" aria-hidden="true">{upload_bars}</div>',
+            unsafe_allow_html=True
+        )
         test_mp3 = st.file_uploader(
             "Upload an audio file",
             type=["mp3", "wav", "flac", "ogg", "m4a"],
@@ -1397,6 +1429,7 @@ else:
                         if filepath and os.path.exists(filepath):
                             os.remove(filepath)
 
+        st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
         if result_label:
             st.markdown(f"""
             <div class="genre-result">
