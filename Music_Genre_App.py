@@ -6,6 +6,296 @@ from matplotlib import pyplot
 import tempfile
 import os
 
+st.set_page_config(
+    page_title="SonicMuse | Genre Classification",
+    page_icon="🎵",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap');
+
+:root {
+    --ink: #f7f7fb;
+    --muted: #aaaac0;
+    --violet: #8b5cf6;
+    --pink: #d946ef;
+    --panel: rgba(26, 23, 56, 0.78);
+}
+
+html, body, [class*="css"] {
+    font-family: "DM Sans", sans-serif;
+}
+
+.stApp {
+    background:
+        radial-gradient(circle at 86% 8%, rgba(139, 92, 246, 0.20), transparent 24rem),
+        radial-gradient(circle at 8% 86%, rgba(217, 70, 239, 0.10), transparent 25rem),
+        linear-gradient(135deg, #0d0c1d 0%, #15132c 100%);
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stToolbar"] {
+    right: 1rem;
+}
+
+section[data-testid="stSidebar"] {
+    background: rgba(10, 9, 25, 0.92);
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+section[data-testid="stSidebar"] > div {
+    padding-top: 2rem;
+}
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
+    color: var(--ink);
+}
+
+section[data-testid="stSidebar"] .stSelectbox label {
+    color: var(--muted) !important;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+.block-container {
+    max-width: 1180px;
+    padding-top: 2.2rem;
+    padding-bottom: 3.5rem;
+}
+
+h1, h2, h3 {
+    font-family: "Manrope", sans-serif !important;
+    color: var(--ink) !important;
+    letter-spacing: -0.035em;
+}
+
+p, li, label, [data-testid="stMarkdownContainer"] {
+    color: #cfcede;
+}
+
+.stSelectbox > div > div,
+.stTextInput > div > div,
+.stFileUploader > div {
+    background: rgba(255, 255, 255, 0.055) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 14px !important;
+}
+
+.stSelectbox [data-baseweb="select"] > div {
+    background: transparent !important;
+    color: var(--ink) !important;
+}
+
+.stButton > button,
+.stFormSubmitButton > button {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #805ad5 0%, #b44ddd 100%);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(139, 92, 246, 0.22);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    transform: translateY(-2px);
+    border: 0;
+    color: white;
+    box-shadow: 0 14px 34px rgba(139, 92, 246, 0.34);
+}
+
+.stFileUploader section {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px dashed rgba(184, 174, 220, 0.42) !important;
+    border-radius: 18px;
+}
+
+.stFileUploader [data-testid="stUploadedFile"] {
+    background: rgba(139, 92, 246, 0.10);
+    border: 1px solid rgba(139, 92, 246, 0.22);
+    border-radius: 12px;
+}
+
+div[data-testid="stAudio"] {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    padding: 3.8rem 4rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    background:
+        linear-gradient(100deg, rgba(24, 21, 53, 0.98) 12%, rgba(24, 21, 53, 0.76) 58%, rgba(24, 21, 53, 0.20)),
+        radial-gradient(circle at 78% 50%, rgba(217, 70, 239, 0.35), rgba(139, 92, 246, 0.12) 30%, transparent 58%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 0 0 38px rgba(139, 92, 246, 0.045),
+        0 0 0 76px rgba(139, 92, 246, 0.025);
+}
+
+.hero-copy {
+    max-width: 640px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: #c9b7ff !important;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 620px;
+    margin: 0.7rem 0 1rem;
+    font-size: clamp(2.7rem, 6vw, 5.4rem);
+    line-height: 0.98;
+}
+
+.hero p {
+    max-width: 560px;
+    font-size: 1.08rem;
+    line-height: 1.75;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.25rem 0;
+}
+
+.feature-card, .info-card, .prediction-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+}
+
+.feature-card {
+    min-height: 155px;
+    padding: 1.35rem;
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.15);
+    color: #c5aaff;
+    font-size: 1.2rem;
+}
+
+.feature-card h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.02rem;
+}
+
+.feature-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.info-card {
+    height: 100%;
+    padding: 1.8rem;
+}
+
+.info-card h3 {
+    margin-top: 0;
+}
+
+.prediction-card {
+    padding: 1.6rem;
+}
+
+.prediction-card h3 {
+    margin-top: 0;
+}
+
+.genre-result {
+    margin-top: 1.2rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(180, 77, 221, 0.32);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(217, 70, 239, 0.08));
+}
+
+.genre-result small {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 800;
+}
+
+.genre-result strong {
+    display: block;
+    margin-top: 0.35rem;
+    color: #d8c9ff;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    text-transform: capitalize;
+}
+
+@media (max-width: 760px) {
+    .block-container {
+        padding: 1rem 1.1rem 2rem;
+    }
+    .hero {
+        min-height: 330px;
+        padding: 2.2rem 1.5rem;
+    }
+    .hero::after {
+        width: 220px;
+        height: 220px;
+        right: -110px;
+        opacity: 0.55;
+    }
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+""", unsafe_allow_html=True)
+
 #Function
 @st.cache_resource()
 def load_model():
@@ -72,28 +362,27 @@ def model_prediction(X_test, model=None):
 
 
 #sidebar
-st.sidebar.title("Dashboard")
+st.sidebar.markdown("""
+<div style="margin-bottom:1.5rem">
+  <div style="font-family:'Manrope',sans-serif;font-size:1.25rem;font-weight:800;color:#f7f7fb">
+    <span style="color:#b58cff">●</span> SonicMuse
+  </div>
+  <div style="color:#88879f;font-size:.78rem;margin-top:.2rem">AI Music Intelligence</div>
+</div>
+""", unsafe_allow_html=True)
 app_mode = st.sidebar.selectbox("Select Page",["Home","About Project","Prediction"])
 
 ## Main Page
 if(app_mode=="Home"):
-    st.markdown(
-    """
-    <style>
-    .stApp {
-        background-color: #181646;  /* Blue background */
-        color: white;
-    }
-    h2, h3 {
-        color: white;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
-
-    st.markdown(''' ## Welcome to the,\n
-    ## Music Genre Classification System! 🎶🎧''')
+    st.markdown("""
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">AI-powered audio analysis</div>
+        <h1>Discover the sound within.</h1>
+        <p>Upload a track and let our deep learning model identify its musical genre in seconds.</p>
+      </div>
+    </section>
+    """, unsafe_allow_html=True)
     # Try to load a home image if available; skip silently if not found
     possible_images = [
         os.path.join(os.path.dirname(__file__), 'music_genre_home.png'),
@@ -104,69 +393,140 @@ if(app_mode=="Home"):
             st.image(img, use_column_width=True)
             break
     st.markdown("""
-**Our goal is to help in identifying music genres from audio tracks efficiently. Upload an audio file, and our system will analyze it to detect its genre. Discover the power of AI in music analysis!**
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">01</div>
+        <h3>Upload a track</h3>
+        <p>Choose an MP3 or WAV audio file from your device.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">02</div>
+        <h3>AI analysis</h3>
+        <p>Mel spectrograms reveal the patterns that define a genre.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">03</div>
+        <h3>Instant result</h3>
+        <p>Receive a prediction across 10 supported music genres.</p>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-### How It Works
-1. **Upload Audio:** Go to the **Genre Classification** page and upload an audio file.
-2. **Analysis:** Our system will process the audio using advanced algorithms to classify it into one of the predefined genres.
-3. **Results:** View the predicted genre along with related information.
-
-### Why Choose Us?
-- **Accuracy:** Our system leverages state-of-the-art deep learning models for accurate genre prediction.
-- **User-Friendly:** Simple and intuitive interface for a smooth user experience.
-- **Fast and Efficient:** Get results quickly, enabling faster music categorization and exploration.
-
-### Get Started
-Click on the **Genre Classification** page in the sidebar to upload an audio file and explore the magic of our Music Genre Classification System!
-
-### About Us
-Learn more about the project, our team, and our mission on the **About** page.
-""")
+    left, right = st.columns([1.3, 1], gap="medium")
+    with left:
+        st.markdown("""
+        <div class="info-card">
+          <div class="eyebrow">How it works</div>
+          <h3>From audio to insight</h3>
+          <p>Your track is split into overlapping segments, transformed into Mel spectrograms, and analyzed by a convolutional neural network. The most frequent prediction becomes the final genre.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    with right:
+        st.markdown("""
+        <div class="info-card">
+          <div class="eyebrow">Genres</div>
+          <h3>10 styles supported</h3>
+          <p>Blues · Classical · Country · Disco · Hiphop · Jazz · Metal · Pop · Reggae · Rock</p>
+        </div>
+        """, unsafe_allow_html=True)
 
 
 
 #About Project
 elif(app_mode=="About Project"):
     st.markdown("""
-                ### About Project
-                Music. Experts have been trying for a long time to understand sound and what differenciates one song from another. How to visualize sound. What makes a tone different from another.
+    <div class="eyebrow">The project</div>
+    <h1 style="font-size:3.2rem;margin-bottom:1.4rem">Sound, visualized.</h1>
+    """, unsafe_allow_html=True)
 
-                This data hopefully can give the opportunity to do just that.
+    top_left, top_right = st.columns(2, gap="medium")
+    with top_left:
+        st.markdown("""
+        <div class="info-card">
+          <div class="eyebrow">About</div>
+          <h3>Understanding musical identity</h3>
+          <p>Music can be felt, but it can also be analyzed. This project explores how rhythm, texture, pitch, and timbre help distinguish one genre from another and turns those characteristics into visual data.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    with top_right:
+        st.markdown("""
+        <div class="info-card">
+          <div class="eyebrow">Dataset</div>
+          <h3>GTZAN collection</h3>
+          <p>Ten genres with 100 tracks each, totaling 1,000 curated 30-second clips—the well-known GTZAN benchmark used for music information retrieval.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-                ### About Dataset
-                #### Content
-                1. **genres original** - A collection of 10 genres with 100 audio files each, all having a length of 30 seconds (the famous GTZAN dataset, the MNIST of sounds)
-                2. **List of Genres** - blues, classical, country, disco, hiphop, jazz, metal, pop, reggae, rock
-                3. **images original** - A visual representation for each audio file. One way to classify data is through neural networks. Because NNs (like CNN, what we will be using today) usually take in some sort of image representation, the audio files were converted to Mel Spectrograms to make this possible.
-                4. **2 CSV files** - Containing features of the audio files. One file has for each song (30 seconds long) a mean and variance computed over multiple features that can be extracted from an audio file. The other file has the same structure, but the songs were split before into 3 seconds audio files (this way increasing 10 times the amount of data we fuel into our classification models). With data, more is always better.
-                """)
+    st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
+    bottom_left, bottom_right = st.columns(2, gap="medium")
+    with bottom_left:
+        st.markdown("""
+        <div class="info-card">
+          <h3>What the model sees</h3>
+          <p>Audio is converted into Mel spectrogram images. Each image represents frequency and intensity over time, giving the neural network a rich visual pattern to learn from.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    with bottom_right:
+        st.markdown("""
+        <div class="info-card">
+          <h3>Feature data</h3>
+          <p>The package includes 30-second and 3-second CSV feature sets, enabling both track-level and chunk-level experimentation with classical and deep learning models.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
     
 
 #Prediction Page
 elif(app_mode=="Prediction"):
-    st.header("Model Prediction")
-    test_mp3 = st.file_uploader("Upload an audio file")
-    filepath = None
-    model = load_model()
-    if test_mp3 is not None:
-        with tempfile.NamedTemporaryFile(delete=False, suffix=".mp3") as tmp_file:
-            tmp_file.write(test_mp3.read())
-            filepath = tmp_file.name
+    st.markdown("""
+    <div class="eyebrow">Genre classifier</div>
+    <h1 style="font-size:3.2rem;margin-bottom:1.4rem">Test a track.</h1>
+    """, unsafe_allow_html=True)
 
-    if st.button("Play Audio"):
-        st.audio(test_mp3)
+    left, right = st.columns([1.15, 0.85], gap="medium")
+    with left:
+        st.markdown('<div class="prediction-card"><h3>Audio input</h3>', unsafe_allow_html=True)
+        test_mp3 = st.file_uploader("Upload an audio file")
+        filepath = None
+        model = load_model()
+        if test_mp3 is not None:
+            with tempfile.NamedTemporaryFile(delete=False, suffix=".mp3") as tmp_file:
+                tmp_file.write(test_mp3.read())
+                filepath = tmp_file.name
+            st.audio(test_mp3)
 
-    if st.button("Predict"):
-        if not filepath:
-            st.error("Please upload an audio file first.")
+        predict_clicked = st.button("Analyze genre")
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    with right:
+        st.markdown('<div class="prediction-card"><h3>Prediction</h3>', unsafe_allow_html=True)
+        result_label = None
+        if predict_clicked:
+            if not filepath:
+                st.error("Please upload an audio file first.")
+            else:
+                with st.spinner("Analyzing audio patterns..."):
+                    X_test = load_and_preprocess_data(filepath)
+                    result_index = model_prediction(X_test, model=model)
+                    if result_index is not None:
+                        label = ['blues', 'classical','country','disco','hiphop','jazz','metal','pop','reggae','rock']
+                        result_label = label[result_index]
+                        st.balloons()
+
+        if result_label:
+            st.markdown(f"""
+            <div class="genre-result">
+              <small>Detected genre</small>
+              <strong>{result_label}</strong>
+            </div>
+            """, unsafe_allow_html=True)
         else:
-            with st.spinner("Please Wait.."):
-                X_test = load_and_preprocess_data(filepath)
-                result_index = model_prediction(X_test, model=model)
-                if result_index is not None:
-                    st.balloons()
-                    label = ['blues', 'classical','country','disco','hiphop','jazz','metal','pop','reggae','rock']
-                    st.markdown(f"**:blue[Model Prediction:] It's a  :red[{label[result_index]}] music**")
+            st.markdown("""
+            <div class="genre-result">
+              <small>Status</small>
+              <strong style="font-size:1.15rem;color:#aaaac0">Ready to analyze</strong>
+            </div>
+            """, unsafe_allow_html=True)
+        st.markdown('</div>', unsafe_allow_html=True)
 
        
