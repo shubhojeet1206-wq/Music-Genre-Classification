@@ -1360,7 +1360,7 @@ else:
 
     left, right = st.columns([1.15, 0.85], gap="medium")
     with left:
-        st.markdown('<div class="prediction-card"><h3>01 / Select audio</h3>', unsafe_allow_html=True)
+        st.markdown('<div class="prediction-card"><h3>Select audio</h3>', unsafe_allow_html=True)
         upload_bar_heights = (
             12, 20, 28, 17, 35, 24, 14, 31, 19, 40, 26, 16, 33, 22, 38, 18,
             29, 13, 36, 21, 41, 15, 27, 34, 20, 31, 14, 39, 23, 33, 17, 28,
@@ -1410,7 +1410,7 @@ else:
         st.markdown('</div>', unsafe_allow_html=True)
 
     with right:
-        st.markdown('<div class="prediction-card"><h3>02 / Genre result</h3>', unsafe_allow_html=True)
+        st.markdown('<div class="prediction-card"><h3>Genre result</h3>', unsafe_allow_html=True)
         button_left, button_center, button_right = st.columns([1, 1.3, 1], gap="small")
         with button_center:
             predict_clicked = st.button("Analyze sound", key="analyze_sound")
