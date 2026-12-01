@@ -29,11 +29,54 @@ html, body, [class*="css"] {
     font-family: "DM Sans", sans-serif;
 }
 
+::selection {
+    background: rgba(181, 140, 255, 0.35);
+    color: #ffffff;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d0c1d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #805ad5, #d946ef);
+    border: 3px solid #0d0c1d;
+    border-radius: 999px;
+}
+
 .stApp {
     background:
+        radial-gradient(circle at 20% 12%, rgba(73, 52, 161, 0.12), transparent 18rem),
         radial-gradient(circle at 86% 8%, rgba(139, 92, 246, 0.20), transparent 24rem),
         radial-gradient(circle at 8% 86%, rgba(217, 70, 239, 0.10), transparent 25rem),
         linear-gradient(135deg, #0d0c1d 0%, #15132c 100%);
+}
+
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 82%);
+}
+
+[data-testid="stAppViewContainer"] > .main {
+    animation: page-enter 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes page-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 [data-testid="stHeader"] {
@@ -45,8 +88,11 @@ html, body, [class*="css"] {
 }
 
 section[data-testid="stSidebar"] {
-    background: rgba(10, 9, 25, 0.92);
+    background:
+        radial-gradient(circle at 20% 12%, rgba(139, 92, 246, 0.10), transparent 13rem),
+        rgba(10, 9, 25, 0.94);
     border-right: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
 }
 
 section[data-testid="stSidebar"] > div {
@@ -106,7 +152,24 @@ p, li, label, [data-testid="stMarkdownContainer"] {
     color: white;
     font-weight: 700;
     box-shadow: 0 10px 28px rgba(139, 92, 246, 0.22);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton > button::before,
+.stFormSubmitButton > button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-110%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.20), transparent);
+    transition: transform 0.55s ease;
+}
+
+.stButton > button:hover::before,
+.stFormSubmitButton > button:hover::before {
+    transform: translateX(110%);
 }
 
 .stButton > button:hover,
@@ -147,6 +210,26 @@ div[data-testid="stAudio"] {
     background:
         linear-gradient(100deg, rgba(24, 21, 53, 0.98) 12%, rgba(24, 21, 53, 0.76) 58%, rgba(24, 21, 53, 0.20)),
         radial-gradient(circle at 78% 50%, rgba(217, 70, 239, 0.35), rgba(139, 92, 246, 0.12) 30%, transparent 58%);
+    box-shadow: 0 24px 70px rgba(5, 4, 18, 0.24);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: 13%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 70, 239, 0.24), rgba(139, 92, 246, 0.08) 40%, transparent 70%);
+    filter: blur(2px);
+    animation: hero-glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glow {
+    from { transform: translateY(-50%) scale(0.88); opacity: 0.55; }
+    to { transform: translateY(-50%) scale(1.12); opacity: 1; }
 }
 
 .hero::after {
@@ -205,6 +288,17 @@ div[data-testid="stAudio"] {
     backdrop-filter: blur(14px);
 }
 
+.feature-card, .info-card, .prediction-card {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.feature-card:hover, .info-card:hover, .prediction-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(181, 140, 255, 0.25);
+    background: rgba(31, 27, 67, 0.86);
+    box-shadow: 0 18px 42px rgba(5, 4, 18, 0.22);
+}
+
 .feature-card {
     min-height: 155px;
     padding: 1.35rem;
@@ -220,6 +314,12 @@ div[data-testid="stAudio"] {
     background: rgba(139, 92, 246, 0.15);
     color: #c5aaff;
     font-size: 1.2rem;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotate(-5deg) scale(1.08);
+    background: rgba(139, 92, 246, 0.24);
 }
 
 .feature-card h3 {
@@ -257,6 +357,26 @@ div[data-testid="stAudio"] {
     border: 1px solid rgba(180, 77, 221, 0.32);
     border-radius: 18px;
     background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(217, 70, 239, 0.08));
+    position: relative;
+    overflow: hidden;
+    animation: result-enter 0.52s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.genre-result::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -70px;
+    bottom: -80px;
+    border-radius: 50%;
+    background: rgba(217, 70, 239, 0.16);
+    filter: blur(8px);
+}
+
+@keyframes result-enter {
+    from { opacity: 0; transform: scale(0.94) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .genre-result small {
