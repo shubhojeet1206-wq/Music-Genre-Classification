@@ -614,6 +614,62 @@ p, li, label, [data-testid="stMarkdownContainer"] {
     to { transform: scaleY(1); opacity: 1; }
 }
 
+.site-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 59, 59, 0.28), transparent 22rem),
+        #100607;
+    pointer-events: none;
+    animation: intro-reveal 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+
+.site-intro-mark {
+    width: 82px;
+    height: 82px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 185, 185, 0.38);
+    border-radius: 50%;
+    color: #fff5f3;
+    font-family: "Manrope", sans-serif;
+    font-size: 2rem;
+    box-shadow:
+        0 0 0 14px rgba(255, 59, 59, 0.06),
+        0 0 55px rgba(255, 59, 59, 0.32);
+    animation: intro-mark 1.05s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.site-intro-mark::after {
+    content: "";
+    position: absolute;
+    width: 114px;
+    height: 114px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 120, 120, 0.22);
+    animation: intro-ring 1.1s ease-out both;
+}
+
+@keyframes intro-mark {
+    0% { opacity: 0; transform: scale(0.45) rotate(-12deg); }
+    55% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes intro-ring {
+    0% { opacity: 0; transform: scale(0.45); }
+    45% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.45); }
+}
+
+@keyframes intro-reveal {
+    0%, 68% { opacity: 1; clip-path: inset(0 0 0 0); }
+    100% { opacity: 0; visibility: hidden; clip-path: inset(50% 0 50% 0); }
+}
+
 .genre-result small {
     color: var(--muted);
     text-transform: uppercase;
@@ -825,75 +881,20 @@ def model_prediction(X_test, model=None):
 st.sidebar.markdown("""
 <div style="margin-bottom:1.5rem">
   <div style="font-family:'Manrope',sans-serif;font-size:1.25rem;font-weight:800;color:#f7f7fb">
-    <span style="color:#b58cff">●</span> SonicMuse
+    <span style="color:#ff6464">●</span> SonicMuse
   </div>
-  <div style="color:#88879f;font-size:.78rem;margin-top:.2rem">AI Music Intelligence</div>
+  <div style="color:#bda39f;font-size:.78rem;margin-top:.2rem">AI Music Intelligence</div>
 </div>
 """, unsafe_allow_html=True)
-app_mode = st.sidebar.selectbox("Select Page",["Home","About Project","Prediction"])
+app_mode = st.sidebar.selectbox("Select Page", ["Sonic Studio", "About Project"])
 
-## Main Page
-if(app_mode=="Home"):
-    st.markdown("""
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow">AI-powered audio analysis</div>
-        <h1>Discover the sound within.</h1>
-        <p>Upload a track and let our deep learning model identify its musical genre in seconds.</p>
-      </div>
-    </section>
-    """, unsafe_allow_html=True)
-    # Try to load a home image if available; skip silently if not found
-    possible_images = [
-        os.path.join(os.path.dirname(__file__), 'music_genre_home.png'),
-        os.path.join(os.path.dirname(__file__), 'images', 'music_genre_home.png')
-    ]
-    for img in possible_images:
-        if os.path.exists(img):
-            st.image(img, use_column_width=True)
-            break
-    st.markdown("""
-    <div class="feature-grid">
-      <div class="feature-card">
-        <div class="feature-icon">01</div>
-        <h3>Upload a track</h3>
-        <p>Choose an MP3 or WAV audio file from your device.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">02</div>
-        <h3>AI analysis</h3>
-        <p>Mel spectrograms reveal the patterns that define a genre.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">03</div>
-        <h3>Instant result</h3>
-        <p>Receive a prediction across 10 supported music genres.</p>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
+st.markdown("""
+<div class="site-intro" aria-hidden="true">
+  <div class="site-intro-mark">S</div>
+</div>
+""", unsafe_allow_html=True)
 
-    left, right = st.columns([1.3, 1], gap="medium")
-    with left:
-        st.markdown("""
-        <div class="info-card">
-          <div class="eyebrow">How it works</div>
-          <h3>From audio to insight</h3>
-          <p>Your track is split into overlapping segments, transformed into Mel spectrograms, and analyzed by a convolutional neural network. The most frequent prediction becomes the final genre.</p>
-        </div>
-        """, unsafe_allow_html=True)
-    with right:
-        st.markdown("""
-        <div class="info-card">
-          <div class="eyebrow">Genres</div>
-          <h3>10 styles supported</h3>
-          <p>Blues · Classical · Country · Disco · Hiphop · Jazz · Metal · Pop · Reggae · Rock</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-
-
-#About Project
-elif(app_mode=="About Project"):
+if app_mode == "About Project":
     st.markdown("""
     <div class="eyebrow">The project</div>
     <h1 style="font-size:3.2rem;margin-bottom:1.4rem">Sound, visualized.</h1>
@@ -934,10 +935,7 @@ elif(app_mode=="About Project"):
         </div>
         """, unsafe_allow_html=True)
 
-    
-
-#Prediction Page
-elif(app_mode=="Prediction"):
+else:
     genre_descriptions = {
         'blues': 'Soulful stories, expressive bends, and steady grooves with roots in African American musical traditions.',
         'classical': 'Orchestral or formal compositions shaped by melody, harmony, dynamics, and structured arrangements.',
@@ -952,6 +950,30 @@ elif(app_mode=="Prediction"):
     }
 
     st.markdown("""
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">AI-powered audio analysis</div>
+        <h1>Discover the sound within.</h1>
+        <p>Upload a track and let deep learning reveal the genre hidden in its rhythm, texture, and tone.</p>
+      </div>
+    </section>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">01</div>
+        <h3>Upload</h3>
+        <p>Choose MP3, WAV, FLAC, OGG, or M4A.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">02</div>
+        <h3>Analyze</h3>
+        <p>Audio becomes a visual Mel spectrogram.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">03</div>
+        <h3>Discover</h3>
+        <p>Reveal one of 10 supported genres.</p>
+      </div>
+    </div>
     <div class="eyebrow">Sonic intelligence / live analysis</div>
     <h1 style="font-size:3.2rem;margin-bottom:1.4rem">Read the sound.</h1>
     <div style="margin:-0.7rem 0 1.6rem;color:#bda39f;font-size:.95rem">Upload an audio file and reveal the genre hidden in its rhythm, texture, and tone.</div>
