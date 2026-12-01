@@ -397,20 +397,116 @@ div[data-testid="stAudio"] {
 
 @media (max-width: 760px) {
     .block-container {
-        padding: 1rem 1.1rem 2rem;
+        max-width: 100%;
+        width: 100%;
+        padding: 0.8rem 0.85rem 1.75rem;
+    }
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem !important;
+    }
+    [data-testid="stHorizontalBlock"] [data-testid="column"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 100% !important;
     }
     .hero {
-        min-height: 330px;
-        padding: 2.2rem 1.5rem;
+        min-height: 300px;
+        margin-bottom: 1rem;
+        padding: 2rem 1.25rem;
+        border-radius: 20px;
+    }
+    .hero-copy {
+        max-width: 100%;
+    }
+    .hero h1 {
+        max-width: 100%;
+        margin: 0.55rem 0 0.85rem;
+        font-size: clamp(2.25rem, 12vw, 3.2rem);
+        line-height: 1;
+    }
+    .hero p {
+        max-width: 95%;
+        font-size: 0.96rem;
+        line-height: 1.6;
     }
     .hero::after {
         width: 220px;
         height: 220px;
         right: -110px;
-        opacity: 0.55;
+        opacity: 0.38;
+    }
+    .hero::before {
+        right: -40px;
+        width: 150px;
+        height: 150px;
+        opacity: 0.7;
     }
     .feature-grid {
         grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    .feature-card,
+    .info-card,
+    .prediction-card {
+        min-width: 0;
+        padding: 1.25rem;
+        border-radius: 16px;
+    }
+    .feature-card {
+        min-height: 0;
+    }
+    .prediction-card {
+        height: auto;
+    }
+    h1 {
+        overflow-wrap: anywhere;
+    }
+    h1[style] {
+        font-size: 2.35rem !important;
+        margin-bottom: 1rem !important;
+    }
+    .genre-result {
+        padding: 1.4rem 1rem;
+    }
+    .genre-result strong {
+        font-size: clamp(1.75rem, 11vw, 2.6rem);
+    }
+    .stButton > button,
+    .stFormSubmitButton > button {
+        min-height: 52px;
+    }
+    div[data-testid="stFileUploader"] {
+        width: 100%;
+    }
+    div[data-testid="stAudio"] {
+        width: 100%;
+    }
+    section[data-testid="stSidebar"] {
+        max-width: 82vw;
+    }
+    section[data-testid="stSidebar"] > div {
+        padding: 1.25rem 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .block-container {
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+    }
+    .hero {
+        min-height: 280px;
+        padding: 1.75rem 1.1rem;
+    }
+    .eyebrow {
+        font-size: 0.68rem;
+    }
+    .feature-card,
+    .info-card,
+    .prediction-card {
+        padding: 1.1rem;
     }
 }
 </style>
