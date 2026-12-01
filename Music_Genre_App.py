@@ -893,7 +893,7 @@ html, body, [class*="css"] {
         radial-gradient(circle at 90% 60%, rgba(255, 57, 199, 0.14), transparent 26rem),
         linear-gradient(180deg, #100923 0%, #090719 70%, #070612 100%);
     background-size: 130% 130%, 120% 120%, 120% 120%, 100% 100%;
-    animation: neon-ambient-shift 14s ease-in-out infinite alternate;
+    animation: neon-ambient-shift 8s ease-in-out infinite alternate;
 }
 
 .stApp::before {
@@ -904,7 +904,7 @@ html, body, [class*="css"] {
         linear-gradient(rgba(71, 233, 255, 0.07) 1px, transparent 1px),
         linear-gradient(90deg, rgba(71, 233, 255, 0.07) 1px, transparent 1px);
     background-size: auto, 52px 52px, 52px 52px;
-    animation: retro-scan-drift 10s linear infinite;
+    animation: retro-scan-drift 6s linear infinite;
 }
 
 .stApp::after {
@@ -924,7 +924,7 @@ html, body, [class*="css"] {
         linear-gradient(90deg, rgba(71, 233, 255, 0.38) 1px, transparent 1px);
     background-size: 58px 42px;
     mask-image: linear-gradient(to bottom, black, transparent 82%);
-    animation: retro-floor-drift 7s linear infinite;
+    animation: retro-floor-drift 4s linear infinite;
 }
 
 @keyframes neon-ambient-shift {
@@ -964,7 +964,11 @@ p, li, label, [data-testid="stMarkdownContainer"] {
 }
 
 [data-testid="stRadio"] > div {
+    display: flex;
     gap: 0.65rem;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
 }
 
 [data-testid="stRadio"] label {
