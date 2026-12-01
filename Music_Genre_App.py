@@ -379,6 +379,241 @@ div[data-testid="stAudio"] {
     to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+/* Crimson glass-retro interface */
+:root {
+    --ink: #fff8f5;
+    --muted: #cbb3af;
+    --violet: #ff3b3b;
+    --pink: #ff7184;
+    --panel: rgba(73, 18, 24, 0.48);
+}
+
+::selection {
+    background: rgba(255, 59, 59, 0.42);
+}
+
+::-webkit-scrollbar-track {
+    background: #120607;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff3131, #ff8a79);
+    border: 3px solid #120607;
+}
+
+.stApp {
+    background:
+        radial-gradient(circle at 82% 12%, rgba(255, 49, 49, 0.22), transparent 27rem),
+        radial-gradient(circle at 8% 88%, rgba(185, 28, 58, 0.16), transparent 24rem),
+        linear-gradient(145deg, #100607 0%, #1c090b 48%, #0d0809 100%);
+}
+
+.stApp::before {
+    z-index: 0;
+    opacity: 0.38;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 4px),
+        linear-gradient(rgba(255, 90, 90, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 90, 90, 0.025) 1px, transparent 1px);
+    background-size: auto, 42px 42px, 42px 42px;
+}
+
+section[data-testid="stSidebar"] {
+    background:
+        linear-gradient(180deg, rgba(255, 59, 59, 0.055), transparent 20rem),
+        rgba(18, 6, 8, 0.82);
+    border-right: 1px solid rgba(255, 126, 126, 0.16);
+    box-shadow: 18px 0 48px rgba(0, 0, 0, 0.12);
+}
+
+section[data-testid="stSidebar"]::after {
+    content: "";
+    position: absolute;
+    left: 1.2rem;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    height: 70px;
+    border: 1px solid rgba(255, 99, 99, 0.10);
+    border-radius: 14px;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 99, 99, 0.10) 0 3px, transparent 3px 8px);
+    mask-image: linear-gradient(to top, black, transparent);
+    pointer-events: none;
+}
+
+p, li, label, [data-testid="stMarkdownContainer"] {
+    color: #dec8c5;
+}
+
+.block-container {
+    position: relative;
+    z-index: 1;
+}
+
+.stSelectbox > div > div,
+.stTextInput > div > div,
+.stFileUploader > div {
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid rgba(255, 154, 154, 0.16) !important;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.stFileUploader section {
+    min-height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 59, 59, 0.025)) !important;
+    border: 1px dashed rgba(255, 132, 132, 0.48) !important;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.stFileUploader section:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 99, 99, 0.84) !important;
+    background: rgba(255, 59, 59, 0.065) !important;
+}
+
+.stFileUploader [data-testid="stUploadedFile"] {
+    background: rgba(255, 59, 59, 0.10);
+    border: 1px solid rgba(255, 118, 118, 0.24);
+}
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background: linear-gradient(135deg, #a9121f 0%, #ff3b3b 58%, #ff7a64 100%);
+    border: 1px solid rgba(255, 177, 177, 0.22) !important;
+    border-radius: 14px;
+    box-shadow:
+        0 12px 32px rgba(255, 42, 52, 0.20),
+        inset 0 1px rgba(255, 255, 255, 0.18);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    box-shadow:
+        0 16px 38px rgba(255, 42, 52, 0.34),
+        inset 0 1px rgba(255, 255, 255, 0.22);
+}
+
+[data-testid="stSpinner"] {
+    color: #ff9a9a;
+}
+
+.hero {
+    min-height: 410px;
+    border: 1px solid rgba(255, 160, 160, 0.16);
+    border-radius: 30px;
+    background:
+        linear-gradient(105deg, rgba(38, 9, 12, 0.94) 8%, rgba(70, 14, 19, 0.72) 58%, rgba(125, 24, 30, 0.24)),
+        radial-gradient(circle at 78% 48%, rgba(255, 70, 70, 0.42), transparent 36%);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.28),
+        inset 0 1px rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
+}
+
+.hero::before {
+    background: radial-gradient(circle, rgba(255, 91, 91, 0.35), rgba(255, 50, 50, 0.10) 42%, transparent 72%);
+}
+
+.hero::after {
+    border-color: rgba(255, 180, 180, 0.18);
+    box-shadow:
+        0 0 0 38px rgba(255, 59, 59, 0.055),
+        0 0 0 76px rgba(255, 59, 59, 0.028),
+        inset 0 0 40px rgba(255, 59, 59, 0.10);
+    animation: orbit-pulse 6s ease-in-out infinite;
+}
+
+@keyframes orbit-pulse {
+    0%, 100% { transform: translateY(-50%) rotate(0deg) scale(0.96); }
+    50% { transform: translateY(-50%) rotate(4deg) scale(1.04); }
+}
+
+.eyebrow {
+    color: #ffaaa8 !important;
+}
+
+.feature-card, .info-card, .prediction-card {
+    border: 1px solid rgba(255, 167, 167, 0.13);
+    border-radius: 22px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018)),
+        rgba(54, 12, 16, 0.52);
+    box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.16),
+        inset 0 1px rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(18px);
+}
+
+.feature-card:hover, .info-card:hover, .prediction-card:hover {
+    border-color: rgba(255, 124, 124, 0.32);
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 59, 59, 0.035)),
+        rgba(67, 14, 18, 0.62);
+}
+
+.feature-icon {
+    background: rgba(255, 59, 59, 0.13);
+    color: #ffaaa8;
+    border: 1px solid rgba(255, 139, 139, 0.14);
+}
+
+.genre-result {
+    border: 1px solid rgba(255, 133, 133, 0.34);
+    border-radius: 22px;
+    background:
+        linear-gradient(135deg, rgba(255, 59, 59, 0.18), rgba(255, 120, 100, 0.06)),
+        rgba(45, 11, 15, 0.46);
+    box-shadow:
+        0 20px 50px rgba(255, 42, 52, 0.10),
+        inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.genre-result strong {
+    color: #ffb3ad;
+    text-shadow: 0 8px 30px rgba(255, 71, 71, 0.22);
+}
+
+.genre-description {
+    max-width: 420px;
+    margin: 0.8rem auto 0;
+    color: #d9beba;
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.upload-equalizer {
+    height: 34px;
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    margin: 0 0 0.85rem;
+}
+
+.upload-equalizer i {
+    display: block;
+    width: 4px;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(to top, #ff4c4c, #ffb09f);
+    animation: equalizer 1.05s ease-in-out infinite alternate;
+}
+
+.upload-equalizer i:nth-child(2) { animation-delay: -0.7s; height: 22px; }
+.upload-equalizer i:nth-child(3) { animation-delay: -0.35s; height: 28px; }
+.upload-equalizer i:nth-child(4) { animation-delay: -0.82s; height: 18px; }
+.upload-equalizer i:nth-child(5) { animation-delay: -0.48s; height: 26px; }
+
+@keyframes equalizer {
+    from { transform: scaleY(0.38); opacity: 0.55; }
+    to { transform: scaleY(1); opacity: 1; }
+}
+
 .genre-result small {
     color: var(--muted);
     text-transform: uppercase;
@@ -703,14 +938,33 @@ elif(app_mode=="About Project"):
 
 #Prediction Page
 elif(app_mode=="Prediction"):
+    genre_descriptions = {
+        'blues': 'Soulful stories, expressive bends, and steady grooves with roots in African American musical traditions.',
+        'classical': 'Orchestral or formal compositions shaped by melody, harmony, dynamics, and structured arrangements.',
+        'country': 'Warm storytelling, acoustic textures, memorable hooks, and a strong rhythmic folk influence.',
+        'disco': 'Dance-focused grooves with lush strings, prominent bass lines, and energetic four-on-the-floor rhythm.',
+        'hiphop': 'Rhythmic vocals, beat-driven production, bass, samples, and strong urban musical energy.',
+        'jazz': 'Improvised phrasing, syncopated rhythm, rich chords, and expressive instrumental interplay.',
+        'metal': 'Powerful distorted guitars, forceful percussion, dramatic intensity, and high-energy arrangements.',
+        'pop': 'Catchy melodies, polished production, accessible hooks, and a memorable danceable structure.',
+        'reggae': 'Relaxed offbeat rhythms, deep bass, spacious chords, and influences rooted in Jamaican music.',
+        'rock': 'Bold guitar-led energy, strong drums, driving riffs, and expressive vocal or instrumental hooks.'
+    }
+
     st.markdown("""
-    <div class="eyebrow">Genre classifier</div>
-    <h1 style="font-size:3.2rem;margin-bottom:1.4rem">Test a track.</h1>
+    <div class="eyebrow">Sonic intelligence / live analysis</div>
+    <h1 style="font-size:3.2rem;margin-bottom:1.4rem">Read the sound.</h1>
+    <div style="margin:-0.7rem 0 1.6rem;color:#bda39f;font-size:.95rem">Upload an audio file and reveal the genre hidden in its rhythm, texture, and tone.</div>
     """, unsafe_allow_html=True)
 
     left, right = st.columns([1.15, 0.85], gap="medium")
     with left:
-        st.markdown('<div class="prediction-card"><h3>Audio input</h3>', unsafe_allow_html=True)
+        st.markdown('<div class="prediction-card"><h3>01 / Select audio</h3>', unsafe_allow_html=True)
+        st.markdown("""
+        <div class="upload-equalizer" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        """, unsafe_allow_html=True)
         test_mp3 = st.file_uploader(
             "Upload an audio file",
             type=["mp3", "wav", "flac", "ogg", "m4a"],
@@ -726,13 +980,18 @@ elif(app_mode=="Prediction"):
                 with tempfile.NamedTemporaryFile(delete=False, suffix=file_extension) as tmp_file:
                     tmp_file.write(test_mp3.read())
                     filepath = tmp_file.name
+                st.markdown("""
+                <div style="margin:.55rem 0 1rem;color:#ffaaa8;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase">
+                    ● Audio loaded / ready for analysis
+                </div>
+                """, unsafe_allow_html=True)
                 st.audio(test_mp3)
 
-        predict_clicked = st.button("Analyze genre")
+        predict_clicked = st.button("Analyze sound")
         st.markdown('</div>', unsafe_allow_html=True)
 
     with right:
-        st.markdown('<div class="prediction-card"><h3>Prediction</h3>', unsafe_allow_html=True)
+        st.markdown('<div class="prediction-card"><h3>02 / Genre result</h3>', unsafe_allow_html=True)
         result_label = None
         if predict_clicked:
             if not filepath:
@@ -757,6 +1016,7 @@ elif(app_mode=="Prediction"):
             <div class="genre-result">
               <small>Detected genre</small>
               <strong>{result_label}</strong>
+              <p class="genre-description">{genre_descriptions[result_label]}</p>
             </div>
             """, unsafe_allow_html=True)
         else:
